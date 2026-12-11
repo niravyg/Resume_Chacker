@@ -1,0 +1,304 @@
+
+{% extends 'base.html' %}
+
+{% block title %}My Job Descriptions | ResumeIQ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .job-page {
+        min-height: 85vh;
+        padding: 60px 0;
+        background:
+            radial-gradient(circle at 10% 10%, rgba(110, 75, 255, 0.13), transparent 35%),
+            radial-gradient(circle at 90% 80%, rgba(0, 180, 255, 0.10), transparent 35%);
+    }
+
+    .page-heading {
+        color: var(--text-main);
+        font-size: clamp(2rem, 4vw, 3rem);
+        font-weight: 800;
+        letter-spacing: -1.5px;
+    }
+
+    .page-subtitle {
+        color: var(--text-muted);
+        font-size: 1rem;
+    }
+
+    .gradient-text {
+        background: linear-gradient(to right, #8b5cf6, #2563eb);
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        -webkit-text-fill-color: transparent;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .gradient-text {
+            background: linear-gradient(to right, #a78bfa, #60a5fa);
+            background-clip: text;
+            -webkit-background-clip: text;
+        }
+    }
+
+    .job-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 25px;
+        border: 1px solid var(--border-color);
+        border-radius: 20px;
+        background: var(--surface);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 8px 25px var(--shadow-color);
+        transition: transform 0.3s ease, box-shadow 0.3s ease,
+                    border-color 0.3s ease;
+    }
+
+    .job-card:hover {
+        transform: translateY(-7px) perspective(900px) rotateX(2deg);
+        border-color: rgba(139, 92, 246, 0.65);
+        box-shadow: 0 18px 40px var(--shadow-color);
+    }
+
+    .job-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #7c3aed, #2563eb);
+        color: white;
+        font-size: 22px;
+        margin-bottom: 18px;
+        box-shadow: 0 8px 20px rgba(124, 58, 237, 0.25);
+    }
+
+    .job-title {
+        color: var(--text-main);
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        overflow-wrap: anywhere;
+    }
+
+    .company-name {
+        color: #7c3aed;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .company-name {
+            color: #a78bfa;
+        }
+    }
+
+    .job-description {
+        color: var(--text-muted);
+        font-size: 0.92rem;
+        line-height: 1.7;
+        margin-bottom: 20px;
+        overflow-wrap: anywhere;
+    }
+
+    .job-date {
+        color: var(--text-muted);
+        font-size: 0.8rem;
+    }
+
+    .btn-add-job {
+        display: inline-block;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 12px;
+        color: white;
+        font-weight: 600;
+        background: linear-gradient(135deg, #7c3aed, #2563eb);
+        text-decoration: none;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 7px 18px rgba(124, 58, 237, 0.2);
+    }
+
+    .btn-add-job:hover {
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 12px 25px rgba(124, 58, 237, 0.35);
+    }
+
+    .btn-delete {
+        display: inline-block;
+        padding: 9px 15px;
+        border: 1px solid rgba(220, 38, 38, 0.4);
+        border-radius: 10px;
+        color: #dc2626;
+        font-size: 0.85rem;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn-delete:hover {
+        background: rgba(239, 68, 68, 0.12);
+        color: #b91c1c;
+        border-color: #dc2626;
+    }
+
+    @media (prefers-color-scheme: dark) {
+        .btn-delete {
+            color: #fca5a5;
+            border-color: rgba(248, 113, 113, 0.3);
+        }
+
+        .btn-delete:hover {
+            background: rgba(239, 68, 68, 0.15);
+            color: #fff;
+            border-color: #ef4444;
+        }
+    }
+
+    .empty-state {
+        padding: 65px 20px;
+        border: 1px dashed var(--border-color);
+        border-radius: 22px;
+        background: var(--surface-soft);
+        text-align: center;
+    }
+
+    .empty-icon {
+        font-size: 55px;
+        margin-bottom: 18px;
+    }
+
+    .empty-state h3 {
+        color: var(--text-main);
+        font-weight: 700;
+    }
+
+    .empty-state p {
+        color: var(--text-muted);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .job-card,
+        .btn-add-job,
+        .btn-delete {
+            transition: none;
+        }
+
+        .job-card:hover,
+        .btn-add-job:hover {
+            transform: none;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="job-page">
+    <div class="container">
+
+        <!-- Page Heading -->
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-5">
+
+            <div>
+                <h1 class="page-heading">
+                    My <span class="gradient-text">Job Descriptions</span>
+                </h1>
+
+                <p class="page-subtitle mt-2">
+                    Manage your saved job opportunities in one place.
+                </p>
+            </div>
+
+            <a href="{% url 'job_description' %}" class="btn-add-job">
+                + Add New Job
+            </a>
+
+        </div>
+
+        <!-- Job Description Cards -->
+        {% if job_descriptions %}
+
+            <div class="row g-4">
+
+                {% for job in job_descriptions %}
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="job-card">
+
+                            <div class="job-icon">
+                                <i class="bi bi-briefcase-fill"></i>
+                            </div>
+
+                            <h3 class="job-title">
+                                {{ job.title }}
+                            </h3>
+
+                            <div class="company-name">
+                                <i class="bi bi-building"></i>
+
+                                {% if job.company %}
+                                    {{ job.company }}
+                                {% else %}
+                                    Company not specified
+                                {% endif %}
+                            </div>
+
+                            <p class="job-description">
+                                {{ job.description|truncatechars:150 }}
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center gap-2 mt-auto">
+
+                                <span class="job-date">
+                                    <i class="bi bi-calendar3"></i>
+                                    {{ job.created_at|date:"d M Y" }}
+                                </span>
+
+                                <a href="{% url 'job_delete' job.pk %}"
+                                   class="btn-delete">
+                                    <i class="bi bi-trash3"></i>
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <!-- Empty State -->
+            <div class="empty-state">
+
+                <div class="empty-icon">📄</div>
+
+                <h3>No Job Descriptions Yet</h3>
+
+                <p class="mt-2">
+                    Start by adding a job description.
+                    ResumeIQ will help you compare it with your resume.
+                </p>
+
+                <a href="{% url 'job_description' %}"
+                   class="btn-add-job mt-3">
+                    + Add Your First Job
+                </a>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

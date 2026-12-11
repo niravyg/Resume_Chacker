@@ -1,0 +1,180 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Job Description | ResumeIQ{% endblock %}
+
+{% block extra_css %}
+<style>
+    .create-job-page {
+        min-height: 85vh;
+        padding: 60px 15px;
+        background:
+            radial-gradient(circle at 10% 10%, rgba(110, 75, 255, 0.13), transparent 35%),
+            radial-gradient(circle at 90% 80%, rgba(0, 180, 255, 0.10), transparent 35%);
+    }
+
+    .create-job-card {
+        padding: 35px;
+        border: 1px solid var(--border-color);
+        border-radius: 22px;
+        background: var(--surface);
+        box-shadow: 0 15px 40px var(--shadow-color);
+        backdrop-filter: blur(15px);
+    }
+
+    .create-job-title {
+        color: var(--text-main);
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 10px;
+    }
+
+    .create-job-subtitle {
+        color: var(--text-muted);
+        margin-bottom: 28px;
+    }
+
+    .job-form p {
+        margin-bottom: 20px;
+    }
+
+    .job-form label {
+        display: block;
+        color: var(--text-main);
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .job-form input:not([type="checkbox"]),
+    .job-form textarea,
+    .job-form select {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid var(--field-border);
+        border-radius: 10px;
+        background: var(--field-bg);
+        color: var(--text-main);
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .job-form textarea {
+        min-height: 180px;
+        resize: vertical;
+    }
+
+    .job-form input:focus,
+    .job-form textarea:focus,
+    .job-form select:focus {
+        border-color: #8b5cf6;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+    }
+
+    .job-form .helptext {
+        display: block;
+        color: var(--text-muted);
+        font-size: 0.82rem;
+        margin-top: 6px;
+    }
+
+    .job-form .errorlist {
+        color: #dc2626;
+        font-size: 0.88rem;
+        padding-left: 20px;
+    }
+
+    .btn-save-job {
+        padding: 12px 23px;
+        border: none;
+        border-radius: 11px;
+        color: white;
+        font-weight: 600;
+        background: linear-gradient(135deg, #7c3aed, #2563eb);
+        transition: 0.3s;
+    }
+
+    .btn-save-job:hover {
+        color: white;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(124, 58, 237, 0.3);
+    }
+
+    .btn-cancel-job {
+        display: inline-block;
+        padding: 12px 23px;
+        border: 1px solid var(--border-color);
+        border-radius: 11px;
+        color: var(--text-main);
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+    }
+
+    .btn-cancel-job:hover {
+        background: var(--surface-soft);
+        color: var(--text-main);
+    }
+
+    @media (max-width: 576px) {
+        .create-job-card {
+            padding: 25px 18px;
+        }
+
+        .create-job-title {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<section class="create-job-page">
+
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-lg-8 col-md-10">
+
+                <div class="create-job-card">
+
+                    <h1 class="create-job-title">
+                        Add Job Description
+                    </h1>
+
+                    <p class="create-job-subtitle">
+                        Add the job details to compare them with your resume.
+                    </p>
+
+                    <form method="POST" class="job-form">
+
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+
+                            <button type="submit" class="btn-save-job">
+                                Save Job Description
+                            </button>
+
+                            <a href="{% url 'job_description_list' %}"
+                               class="btn-cancel-job">
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}

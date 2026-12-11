@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow p-4">
+
+        <h2 class="mb-3">Start Resume Analysis</h2>
+
+        <p class="text-muted">
+            Select your resume and the job description
+            to check how well they match.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="mb-3">
+                <label class="form-label">Choose Resume</label>
+                {{ form.resume }}
+                {{ form.resume.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Choose Job Description</label>
+                {{ form.job }}
+                {{ form.job.errors }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Analyze Resume
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}
