@@ -19,7 +19,7 @@ class JobDescription(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     
     def __str__(self):
-        return f"{self.title} {self.user}"
+        return f"{self.title}"
     
 class MatchResult(models.Model):
     user = models.ForeignKey(CustomUser,on_delete=models.CASCADE)
@@ -29,6 +29,7 @@ class MatchResult(models.Model):
     matched_keywords = models.TextField(blank = True)
     missing_keywords = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    analysis = models.JSONField(default=dict,blank=True)
     
     def __str__(self):
      return f"{self.job.title} - {self.score}%"

@@ -1,0 +1,94 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="card shadow-lg border-0 rounded-4 p-4">
+
+        <!-- Page Heading -->
+        <div class="text-center mb-4">
+            <h2 class="fw-bold">Resume Analysis Result</h2>
+            <p class="text-muted">
+                Check how well your resume matches the job description.
+            </p>
+        </div>
+
+        <!-- Match Score -->
+        <div class="text-center mb-4">
+
+            <h5 class="fw-semibold">Your Match Score</h5>
+
+            <h1 class="display-3 fw-bold text-primary">
+                {{ match_result.score }}%
+            </h1>
+
+            <div class="progress mt-3" style="height: 15px;">
+                <div
+                    class="progress-bar bg-success"
+                    role="progressbar"
+                    style="width: {{ match_result.score }}%;"
+                    aria-valuenow="{{ match_result.score }}"
+                    aria-valuemin="0"
+                    aria-valuemax="100">
+                </div>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <!-- Matched Keywords -->
+        <div class="mb-4">
+
+            <h4 class="text-success fw-bold">
+                Matched Keywords
+            </h4>
+
+            {% if match_result.matched_keywords %}
+                <div class="p-3 bg-light rounded-3">
+                    {{ match_result.matched_keywords }}
+                </div>
+            {% else %}
+                <p class="text-muted">
+                    No keywords matched.
+                </p>
+            {% endif %}
+
+        </div>
+
+        <!-- Missing Keywords -->
+        <div class="mb-4">
+
+            <h4 class="text-danger fw-bold">
+                Missing Keywords
+            </h4>
+
+            {% if match_result.missing_keywords %}
+                <div class="p-3 bg-light rounded-3">
+                    {{ match_result.missing_keywords }}
+                </div>
+            {% else %}
+                <p class="text-muted">
+                    No missing keywords. Great job!
+                </p>
+            {% endif %}
+
+        </div>
+
+        <hr>
+
+        <!-- Back Button -->
+        <div class="text-center">
+            <a href="{% url 'resume_analysis' %}"
+               class="btn btn-primary px-4">
+                Analyze Another Resume
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

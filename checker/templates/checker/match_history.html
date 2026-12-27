@@ -1,0 +1,133 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <!-- Page Heading -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Analysis History</h2>
+            <p class="text-muted">
+                View your previous resume analysis results.
+            </p>
+        </div>
+
+        <a href="{% url 'resume_analysis' %}" class="btn btn-primary">
+            New Analysis
+        </a>
+    </div>
+
+    <!-- History Records -->
+    {% if history %}
+
+        <div class="row g-4">
+
+            {% for result in history %}
+
+                <div class="col-md-6 col-lg-4">
+
+                    <div class="card shadow-sm border-0 rounded-4 h-100">
+
+                        <div class="card-body p-4">
+
+                            <h5 class="fw-bold mb-2">
+                                {{ result.job.title }}
+                            </h5>
+
+                            <p class="text-muted mb-2">
+                                {{ result.job.company|default:"Company not specified" }}
+                            </p>
+
+                            <p class="small text-muted">
+                                Analyzed on:
+                                {{ result.created_at|date:"d M Y, h:i A" }}
+                            </p>
+
+                            <!-- Match Score -->
+                            <div class="mb-3">
+                                <h3 class="text-primary fw-bold">
+                                    {{ result.score }}%
+                                </h3>
+
+                                <div class="progress" style="height: 10px;">
+                                    <div
+                                        class="progress-bar bg-success"
+                                        role="progressbar"
+                                        style="width: {{ result.score }}%;">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Matched Keywords -->
+                            <p class="mb-2">
+                                <strong class="text-success">
+                                    Matched:
+                                </strong>
+                                {{ result.matched_keywords|default:"None" }}
+                            </p>
+
+                            <!-- Missing Keywords -->
+                            <p class="mb-3">
+                                <strong class="text-danger">
+                                    Missing:
+                                </strong>
+                                {{ result.missing_keywords|default:"None" }}
+                            </p>
+
+                            <hr>
+
+                            <!-- Action Buttons -->
+                            <div class="d-flex gap-2">
+
+                                <a
+                                    href="{% url 'match_detail' result.pk %}"
+                                    class="btn btn-outline-primary btn-sm flex-fill">
+                                    View Result
+                                </a>
+
+                                <a
+                                    href="{% url 'match_delete' result.pk %}"
+                                    class="btn btn-outline-danger btn-sm flex-fill">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <!-- Empty History -->
+        <div class="card border-0 shadow-sm rounded-4 p-5 text-center">
+
+            <h4 class="fw-bold">No Analysis History Found</h4>
+
+            <p class="text-muted">
+                You haven't analyzed any resumes yet.
+                Start your first resume analysis now!
+            </p>
+
+            <div>
+                <a href="{% url 'resume_analysis' %}"
+                   class="btn btn-primary px-4">
+                    Analyze Resume
+                </a>
+            </div>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

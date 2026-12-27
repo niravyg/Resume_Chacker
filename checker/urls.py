@@ -25,6 +25,10 @@ urlpatterns = [
         views.JobDescriptionDeleteView.as_view(),
         name='job_delete'
     ),
-    path('analyze/',views.ResumeAnalysisView.as_view(),name='resume_analysis')
+    path('analyze/',views.ResumeAnalysisView.as_view(),name='resume_analysis'),
+    path('result/<int:pk>/',views.MatchResultDetailView.as_view(),name='match_result'),
+    path('history/',views.MatchResultHistoryView.as_view(),name='match_history'),
+    path('delete/<int:pk>/',views.MatchResultDeleteView.as_view(),name='match_delete'),
+    path('delete/<int:pk>/',views.MatchResultDeleteView.as_view(),name='match_delete'),
     
 ]
